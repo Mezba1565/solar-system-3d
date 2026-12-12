@@ -1,0 +1,2 @@
+# Desktop app (solar_system.py). Installs Panda3D, Pillow and a few small helpers with it.
+ursina==8.3.0

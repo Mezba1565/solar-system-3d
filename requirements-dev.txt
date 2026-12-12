@@ -1,0 +1,3 @@
+# Only needed to repaint the planet textures (tools/make_textures.py).
+-r requirements.txt
+numpy>=2.0

@@ -7,12 +7,12 @@
   <meta name="description" content="Interactive 3D model of the Solar System built with Three.js: real orbital periods, approximate planet positions for any date, procedural textures." />
   <link rel="stylesheet" href="css/style.css" />
 
-  <!-- Three.js is loaded as an ES module from a CDN. See README → "Offline use" to vendor it locally. -->
+  <!-- Three.js r170 is stored in vendor/three (MIT licence), so this page needs no internet connection. -->
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
       }
     }
   </script>
@@ -78,15 +78,16 @@
       window.addEventListener('unhandledrejection', function (e) { onStartupError(e.reason && e.reason.message || e.reason); });
       if (location.protocol === 'file:') {
         fail('This page has to be served over HTTP (browsers block ES modules on <code>file://</code>).<br><br>' +
-             'In the project folder run <code>python serve.py</code><br>then open <code>http://localhost:8000</code>.');
+             'In the project folder run <code>python web/serve.py</code><br>(it opens <code>http://127.0.0.1:8000</code>, which works offline).<br><br>' +
+             'Or use the desktop app: <code>python solar_system.py</code>');
         return;
       }
       setTimeout(function () {
         if (!window.__solarStarted) {
           var lastStep = document.getElementById('loading-text').textContent;
           fail('The 3D scene did not start (last step: <em>' + lastStep + '</em>).<br><br>' +
-               'Three.js is loaded from a CDN, so check your internet connection ' +
-               'and that WebGL is enabled in your browser. See README → <em>Offline use</em>.');
+               'Check that WebGL (hardware acceleration) is enabled in your browser, ' +
+               'or use the desktop app: <code>python solar_system.py</code>');
         }
       }, 30000);
     })();
