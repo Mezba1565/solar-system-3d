@@ -5,10 +5,11 @@ __pycache__/
 venv/
 
 # Local, machine-specific files
-wheels/
-screenshots/
-build/
-dist/
+/wheels/
+/screenshots/
+# PyInstaller / build_apps output (root only: web/vendor/three/build/ must stay tracked)
+/build/
+/dist/
 
 # OS / editor
 .DS_Store
