@@ -10,6 +10,12 @@ where py >nul 2>nul && (set "PY=py -3") || (set "PY=python")
   pause
   exit /b 1
 )
+%PY% -c "import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)" || (
+  echo Python 3.12 or newer is needed, because Ursina 8.3 does not support older versions.
+  echo Install a newer Python from python.org and run this again.
+  pause
+  exit /b 1
+)
 
 if not exist ".venv\Scripts\python.exe" (
   echo Creating virtual environment in .venv ...

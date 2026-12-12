@@ -11,6 +11,8 @@ An interactive 3D model of the Solar System that runs **in its own window on you
 > **DIU course:** CSE-411 / CSE-412 — *Computer Graphics* (theory and lab), Daffodil International University.
 > This project was rebuilt in 2026 with AI assistance.
 
+**Full guide: [GUIDE.md](GUIDE.md)**. It explains how the project was built (tools, structure, main steps, design choices) and gives a step-by-step guide to installing, running and using it offline.
+
 The repository also keeps the original **browser version** (Three.js) in [`web/`](web/). It now runs offline as well, because three.js is stored in the repository. See [Browser version](#browser-version-threejs).
 
 ## Features
@@ -27,7 +29,7 @@ The repository also keeps the original **browser version** (Three.js) in [`web/`
 
 ## Install (once)
 
-You need **Windows, macOS or Linux** with **Python 3.10 or newer** ([python.org](https://www.python.org/downloads/); on Windows tick *Add python.exe to PATH*) and a graphics card with OpenGL 3, which almost any computer from the last ten years has.
+You need **Windows, macOS or Linux** with **Python 3.12 or newer** (Ursina 8.3 needs it) ([python.org](https://www.python.org/downloads/); on Windows tick *Add python.exe to PATH*) and a graphics card with OpenGL 3, which almost any computer from the last ten years has.
 
 **Windows, easiest:** download or clone the repository, then double-click **`setup.bat`**. It creates a private Python environment in `.venv` and installs the requirements into it (about 80 MB, mostly Panda3D). This is the only step that needs the internet.
 
