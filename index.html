@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D Solar System · Three.js</title>
+  <meta name="description" content="Interactive 3D model of the Solar System built with Three.js: real orbital periods, approximate planet positions for any date, procedural textures." />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Three.js is loaded as an ES module from a CDN. See README → "Offline use" to vendor it locally. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="loading" class="overlay">
+    <div class="spinner"></div>
+    <p id="loading-text">Loading Three.js…</p>
+  </div>
+
+  <header id="hud" class="panel">
+    <h1>Solar System <span>3D</span></h1>
+    <div class="date" id="sim-date" title="Simulated date (UTC)">—</div>
+    <div class="row">
+      <button id="btn-play" class="icon" title="Pause / play (Space)" aria-label="Pause">❚❚</button>
+      <input type="range" id="speed" min="0" max="6" step="1" value="3" aria-label="Simulation speed" />
+      <span id="speed-label" class="muted">—</span>
+    </div>
+    <div class="row toggles">
+      <label><input type="checkbox" id="tg-orbits" checked /> Orbits <kbd>O</kbd></label>
+      <label><input type="checkbox" id="tg-labels" checked /> Labels <kbd>L</kbd></label>
+    </div>
+    <div class="row">
+      <button id="btn-today" title="Jump to the current date">Today</button>
+      <button id="btn-overview" title="Back to the full view (Esc)">Overview</button>
+    </div>
+  </header>
+
+  <nav id="bodies" class="panel" aria-label="Jump to a body"></nav>
+
+  <aside id="info" class="panel hidden" aria-live="polite">
+    <button id="info-close" class="close" aria-label="Close">×</button>
+    <h2 id="info-name"></h2>
+    <p id="info-type" class="type"></p>
+    <p id="info-desc"></p>
+    <dl id="info-facts"></dl>
+  </aside>
+
+  <footer id="help">
+    Drag: rotate · Scroll: zoom · Right-drag: pan · Click a planet to follow it ·
+    Keys: <kbd>Space</kbd> <kbd>0</kbd>–<kbd>8</kbd> <kbd>Esc</kbd> <kbd>+</kbd>/<kbd>−</kbd>
+    <span class="muted">· Sizes and distances are not to scale</span>
+  </footer>
+
+  <script>
+    // Friendly error messages for the two most common start-up problems.
+    (function () {
+      function fail(html) {
+        var box = document.getElementById('loading');
+        box.classList.add('error');
+        box.querySelector('.spinner').style.display = 'none';
+        document.getElementById('loading-text').innerHTML = html;
+      }
+      window.__solarFail = fail;
+      function onStartupError(message) {
+        if (window.__solarStarted) return;
+        var safe = String(message).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; });
+        fail('The 3D scene failed to start:<br><code>' + safe + '</code>');
+      }
+      window.addEventListener('error', function (e) { onStartupError(e.message || 'unknown error'); });
+      window.addEventListener('unhandledrejection', function (e) { onStartupError(e.reason && e.reason.message || e.reason); });
+      if (location.protocol === 'file:') {
+        fail('This page has to be served over HTTP (browsers block ES modules on <code>file://</code>).<br><br>' +
+             'In the project folder run <code>python serve.py</code><br>then open <code>http://localhost:8000</code>.');
+        return;
+      }
+      setTimeout(function () {
+        if (!window.__solarStarted) {
+          var lastStep = document.getElementById('loading-text').textContent;
+          fail('The 3D scene did not start (last step: <em>' + lastStep + '</em>).<br><br>' +
+               'Three.js is loaded from a CDN, so check your internet connection ' +
+               'and that WebGL is enabled in your browser. See README → <em>Offline use</em>.');
+        }
+      }, 30000);
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
