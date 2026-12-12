@@ -2,6 +2,8 @@
 
 An interactive 3D model of the Solar System that runs in the browser. The planets move along their orbits at their real relative speeds, starting from their approximate positions **today**. You can speed time up or down, click any planet to fly to it and follow it, and read key facts about each body.
 
+**Live demo:** <https://mezba1565.github.io/solar-system-3d/> (try [Saturn](https://mezba1565.github.io/solar-system-3d/#saturn) or [Earth](https://mezba1565.github.io/solar-system-3d/#earth)).
+
 ![Overview of the 3D Solar System: the Sun, planets, orbits and asteroid belt](docs/screenshot.png)
 
 | Earth and the Moon | Saturn | Jupiter |
@@ -102,7 +104,7 @@ Ideas, roughly from easiest to hardest:
 5. **Post-processing.** Add an `EffectComposer` with `UnrealBloomPass` for a glowing Sun, and shadows for eclipses.
 6. **Tooling.** Move to [Vite](https://vitejs.dev/) with `npm install three` to get bundling, hot reload and TypeScript.
 7. **VR.** Three.js supports WebXR (`renderer.xr.enabled = true`) for a walk-through on a VR headset.
-8. **Publish it.** It is a static site, so GitHub Pages can host it as-is: Settings → Pages → *Deploy from branch* → `main` / root.
+8. **Publish your fork.** It is a static site, so GitHub Pages hosts it as-is (that is how the live demo above runs): Settings → Pages → *Deploy from a branch* → `main` / root. The empty `.nojekyll` file tells Pages to serve the files without processing them.
 
 ## Data sources and credits
 
